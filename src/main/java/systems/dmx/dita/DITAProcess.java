@@ -110,7 +110,7 @@ class DITAProcess {
 
     private Topic findStartTopic(long processorId) {
         try {
-            Topic topic = tmNav.getRelatedTopic(processorId, PROCESSOR_START, ROLE_PROCESSOR, ROLE_START, null);
+            Topic topic = tmNav.getRelatedTopic(processorId, PROCESSOR_START, ROLE_PROCESSOR, ROLE_START, DITA_TOPIC);
             if (topic == null) {
                 throw new RuntimeException("No start topic defined");
             }
