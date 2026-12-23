@@ -10,7 +10,8 @@ Generate publications in various output formats (HTML5, PDF, ...) by the means o
 
 1. Install the [DMX-DITA plugin](https://download.dmx.systems/ci/dmx-dita/).
 
-2. Install [DITA Open Toolkit](https://www.dita-ot.org) (DITA-OT).
+2. Install [DITA Open Toolkit](https://www.dita-ot.org) (DITA-OT) **3.7.3**. The plugin contains the matching library;
+   with another version DITA-OT misses classes or files.
 
 ### Configure
 
@@ -35,10 +36,22 @@ dmx.dita.temp_dir = /path/to/temp/dir
 4. Associate the DITA Processor with the sequence's 1st DITA Topic.  
    (Leave the association's type and role types as is; direction doesn't matter.)
 5. Choose the DITA Processor's "Run" command (from context menu).  
-   A publication (in HTML5 format) will be generated in the configured output directory.
+   A publication (in HTML5 format) will be generated, and opened in a new browser tab.
+   It is available only for users who can read the processor, the topicmap, and all the DITA Topics.
+   In the configured output directory each publication has its own directory, named `PROCESSOR-TOPICMAP` after the IDs.
+
+Output formats other than HTML5 may need libraries of DITA-OT plugins the DMX plugin doesn't load; PDF is one of them.
 
 
 ## Version History
+
+**0.2.3** -- unreleased
+
+- Fix: each run failed because Logback was not found, and Saxon 11 doesn't fit DITA-OT 3.7.3
+- Fix: formatted texts are converted to valid DITA, so their pages are no longer missing
+- Fix: DITA Topics without a body; circular sequences; duplicate output formats after a restart
+- A run fails if DITA-OT created no page for a topic
+- The publication opens in the DMX Webclient
 
 **0.2.1** -- Aug 17, 2020
 

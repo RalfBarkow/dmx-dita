@@ -45,7 +45,9 @@ public class TopicmapNavigation {
                 throw new RuntimeException("Found " + topics.size() + " DITA start topics for processor " + topicId +
                     " on topicmap " + topicmapId + ". Connect exactly one DITA topic directly to the processor.");
             }
-            throw new RuntimeException("Ambiguity");
+            throw new RuntimeException("Found " + topics.size() + " topics related to topic " + topicId + " by \"" +
+                assocTypeUri + "\" (role \"" + othersRoleTypeUri + "\") on topicmap " + topicmapId +
+                ". Only one is supported.");
         }
     }
 
