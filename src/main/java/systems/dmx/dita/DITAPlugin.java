@@ -27,9 +27,7 @@ import javax.ws.rs.core.Response;
 import java.io.File;
 import java.io.FileInputStream;
 import java.net.URLConnection;
-import java.util.Set;
 import java.util.logging.Logger;
-import java.util.stream.Collectors;
 
 
 
@@ -90,10 +88,7 @@ public class DITAPlugin extends PluginActivator implements PreCreateTopic, PreCr
     public void init() {
         DMXTransaction tx = dmx.beginTx();
         try {
-            // init() runs at each start of DMX. A second "html5" topic makes creating a DITA Processor fail.
-            Set<String> existing = dmx.getTopicsByType(DITA_OUTPUT_FORMAT).stream()
-                .map(topic -> topic.getSimpleValue().toString()).collect(Collectors.toSet());
-            DITAProcess.getTranstypes().stream().filter(transtype -> !existing.contains(transtype)).forEach(transtype -> {
+            DITAProcess.getTranstypes().forEach(transtype -> {
                 dmx.createTopic(mf.newTopicModel(DITA_OUTPUT_FORMAT, new SimpleValue(transtype)));
             });
             tx.success();

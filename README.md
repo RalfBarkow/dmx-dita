@@ -49,7 +49,7 @@ Output formats other than HTML5 may need libraries of DITA-OT plugins the DMX pl
 
 - Fix: each run failed because Logback was not found, and Saxon 11 doesn't fit DITA-OT 3.7.3
 - Fix: formatted texts are converted to valid DITA, so their pages are no longer missing
-- Fix: DITA Topics without a body; circular sequences; duplicate output formats after a restart
+- Fix: DITA Topics without a body; circular sequences
 - A run fails if DITA-OT created no page for a topic
 - The publication opens in the DMX Webclient
 
