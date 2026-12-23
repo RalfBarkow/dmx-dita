@@ -41,7 +41,13 @@ public class TopicmapNavigation {
         case 1:
             return topics.get(0);
         default:
-            throw new RuntimeException("Ambiguity");
+            if (Constants.PROCESSOR_START.equals(assocTypeUri) && Constants.DITA_TOPIC.equals(othersTopicTypeUri)) {
+                throw new RuntimeException("Found " + topics.size() + " DITA start topics for processor " + topicId +
+                    " on topicmap " + topicmapId + ". Connect exactly one DITA topic directly to the processor.");
+            }
+            throw new RuntimeException("Found " + topics.size() + " topics related to topic " + topicId + " by \"" +
+                assocTypeUri + "\" (role \"" + othersRoleTypeUri + "\") on topicmap " + topicmapId +
+                ". Only one is supported.");
         }
     }
 
